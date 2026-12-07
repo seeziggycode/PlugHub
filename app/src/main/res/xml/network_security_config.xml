@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Smart plugs only speak plain HTTP on the local network, so cleartext must be allowed.
+  The only internet host PlugHub ever contacts (the optional Tuya key fetch) uses HTTPS.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

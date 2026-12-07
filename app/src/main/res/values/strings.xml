@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PlugHub</string>
+    <string name="widget_name">PlugHub favourites</string>
+    <string name="widget_description">Tap to switch your favourite plugs</string>
+    <string name="tile_label">Favourite plugs</string>
+</resources>
