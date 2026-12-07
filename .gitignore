@@ -8,5 +8,6 @@ local.properties
 captures/
 .kotlin/
 *.keystore
+!app/debug.keystore
 *.jks
 __pycache__/

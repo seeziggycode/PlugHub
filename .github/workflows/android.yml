@@ -9,6 +9,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,6 +44,18 @@ jobs:
 
       - name: Lint
         run: ./gradlew :app:lintDebug --stacktrace
+
+      - name: Publish APK to the "latest-build" release
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk PlugHub-debug.apk
+          gh release delete latest-build --yes --cleanup-tag || true
+          gh release create latest-build PlugHub-debug.apk \
+            --target "$GITHUB_SHA" \
+            --title "Latest build (1.0.${{ github.run_number }})" \
+            --notes "Debug APK built automatically from ${GITHUB_SHA::7}. Tap PlugHub-debug.apk below to download, then open it to install."
 
       - name: Upload APK
         if: always()
